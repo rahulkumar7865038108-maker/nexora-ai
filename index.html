@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA AUTOPILOT</title>
+<style>
+:root{color-scheme:dark;--bg:#08090c;--panel:#12151b;--line:#272d38;--muted:#9ba4b4;--gold:#d8b66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font:15px system-ui, sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:27px;margin:0}.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:17px;margin:0 0 12px}button{background:var(--gold);color:#111;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:#242a35;color:#fff;border:1px solid var(--line)}input,select,textarea{width:100%;padding:11px;background:#090c11;color:#fff;border:1px solid var(--line);border-radius:9px;margin:6px 0 12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e0ec;background:#090c11;padding:12px;border-radius:10px;max-height:320px;overflow:auto}
+label{color:var(--muted);font-size:13px}.wide{width:100%}
+</style></head>
+<body><main>
+<div class="top"><div><h1>NEXORA AUTOPILOT</h1><div class="muted">USA Shorts research · creation · approval · publishing</div></div><span class="pill">APPROVAL REQUIRED</span></div>
+<div class="grid">
+<section class="card"><h2>1 · USA trend discovery</h2><label>Topic / niche</label><input id="topic" value="AI technology and future inventions"><button class="wide" onclick="api('trends')">Find trends</button></section>
+<section class="card"><h2>2 · Niche research</h2><label>Market</label><select id="market"><option value="US">United States</option></select><button class="wide" onclick="api('niches')">Research niches</button></section>
+<section class="card"><h2>3 · Create a Short script</h2><label>Video topic</label><input id="scriptTopic" placeholder="Enter an original video topic"><button class="wide" onclick="api('generate')">Generate script</button></section>
+</div>
+<section class="card"><h2>Results / approval queue</h2><p class="muted">Generated ideas are drafts. Publishing is disabled until YouTube OAuth and an explicit approval workflow are configured.</p><pre id="out">Ready. Choose a research action.</pre><button class="secondary" onclick="location.reload()">Refresh</button></section>
+</main>
+<script>
+async function api(name){
+ const out=document.getElementById('out');out.textContent='Working…';
+ const body=name==='trends'?{topic:document.getElementById('topic').value,market:'US'}:
+ name==='niches'?{market:document.getElementById('market').value}:
+ {topic:document.getElementById('scriptTopic').value,audience:'United States',durationSeconds:40};
+ try{const r=await fetch('/api/'+name,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();out.textContent=JSON.stringify(j,null,2);}
+ catch(e){out.textContent='Request failed: '+e.message;}
+}
+</script></body></html>
